@@ -1,0 +1,172 @@
+<!doctype html>
+
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Catálogo de APIs Gratuitas</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;--glass: rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:linear-gradient(180deg,#071126 0%, #071733 100%); color:#e6eef6; margin:0; padding:24px}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:4px 0 0;color:var(--muted)}
+    .container{display:grid;grid-template-columns:1fr 360px;gap:20px}
+    .card{background:var(--card);padding:16px;border-radius:12px;box-shadow:0 6px 24px rgba(2,6,23,0.7)}
+    table{width:100%;border-collapse:collapse}
+    thead th{text-align:left;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.04);font-size:13px;color:var(--muted)}
+    tbody td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,0.02);font-size:14px}
+    .tag{display:inline-block;padding:4px 8px;border-radius:999px;font-size:12px;background:var(--glass);color:var(--muted)}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    input[type=search]{flex:1;padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    .badge{background:rgba(6,182,212,0.12);color:var(--accent);padding:6px 10px;border-radius:8px;font-weight:600}
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+    @media (max-width:900px){.container{grid-template-columns:1fr} .card.sidebar{order:2}}
+    .note{background:linear-gradient(90deg, rgba(6,182,212,0.06), rgba(99,102,241,0.02));padding:10px;border-radius:8px;color:var(--muted);font-size:13px}
+    .api-name{font-weight:700}
+    .small{font-size:12px;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div style="width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,#06b6d4,#6366f1);display:flex;align-items:center;justify-content:center;font-weight:800;color:#031025">API</div>
+    <div>
+      <h1>Catálogo de APIs — Gratuitas (resumo)</h1>
+      <p class="lead">Lista organizada por categoria com indicação se há plano gratuito e se é ilimitado.</p>
+    </div>
+  </header>  <div class="container">
+    <main class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div class="filters">
+          <input type="search" id="search" placeholder="Pesquisar API, categoria ou palavra-chave" oninput="render()">
+          <select id="filterCategory" onchange="render()">
+            <option value="">Todas as categorias</option>
+          </select>
+        </div>
+        <div class="badge">Qtd: <span id="count">0</span></div>
+      </div><div id="content"><!-- tabela gerada por JS --></div>
+
+  <footer>
+    <div class="note">Observação: a maioria das APIs oferece <strong>plano gratuito</strong> mas com <strong>limites de uso</strong> (chamadas por minuto/dia). Quando escrevemos "Ilimitado" quisemos dizer que é possível usar sem limite via auto-hospedagem ou porque a API é 100% open-source — caso contrário, considere que **não é ilimitado**. Verifique sempre a página oficial da API para limites e termos.</div>
+  </footer>
+</main>
+
+<aside class="card sidebar">
+  <h3>Resumo rápido</h3>
+  <p class="small">Cada entrada mostra: <strong>Nome</strong>, <strong>Descrição</strong>, <strong>Gratuito?</strong> e <strong>Ilimitado?</strong>.</p>
+  <hr style="margin:12px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+  <div style="display:grid;gap:8px">
+    <div><span class="tag">Gratuito</span> = possui plano gratuito</div>
+    <div><span class="tag">Ilimitado</span> = geralmente sem limites quando auto-hospedado / open-source</div>
+  </div>
+  <hr style="margin:12px 0;border:none;border-top:1px solid rgba(255,255,255,0.03)">
+  <p class="small">Quer que eu gere um arquivo .zip com esse site pronto para baixar e hospedar? Peça: <strong>Exportar ZIP</strong>.</p>
+</aside>
+
+  </div><script>
+const apis = [
+  // IA
+  {category:'IA / Chatbots', name:'OpenAI (ChatGPT API)', desc:'Geração de texto, conversas, completions, embeddings.', free:true, unlimited:false, notes:'Plano gratuito com limites; não ilimitado.'},
+  {category:'IA / Chatbots', name:'Hugging Face', desc:'Hospedagem e execução de modelos (texto, imagem, áudio).', free:true, unlimited:false, notes:'Plano grátis para modelos públicos; é possível self-host.'},
+  {category:'IA / Chatbots', name:'Cohere', desc:'NLP: embeddings, geração e classificação.', free:true, unlimited:false, notes:'Free tier com limites.'},
+  {category:'IA / Chatbots', name:'Stability.ai (Stable Diffusion)', desc:'Geração de imagens via texto.', free:true, unlimited:false, notes:'Plano gratuito com limites; modelos open-source podem ser self-hosted.'},
+  {category:'IA / Chatbots', name:'DeepAI', desc:'Vários endpoints de IA: imagem, estilo, visão computacional.', free:true, unlimited:false, notes:'Plano gratuito com limitações.'},
+
+  // Imagens
+  {category:'Imagens / Vídeo', name:'Unsplash', desc:'Banco de fotos royalty-free.', free:true, unlimited:false, notes:'Uso gratuito para imagens, com políticas de limite e atribuição.'},
+  {category:'Imagens / Vídeo', name:'Pexels', desc:'Fotos e vídeos gratuitos.', free:true, unlimited:false, notes:'Grátis para uso, limitações de API.'},
+  {category:'Imagens / Vídeo', name:'Pixabay', desc:'Fotos, vetores e vídeos grátis.', free:true, unlimited:false, notes:'Plano gratuito disponível.'},
+  {category:'Imagens / Vídeo', name:'Remove.bg', desc:'Remove fundo de imagens.', free:true, unlimited:false, notes:'Plano gratuito com créditos limitados.'},
+  {category:'Imagens / Vídeo', name:'GIPHY', desc:'Busca e envio de GIFs.', free:true, unlimited:false, notes:'API pública com limites de uso.'},
+
+  // Texto/voz
+  {category:'Texto / Voz', name:'Google Translate (Free Tier)', desc:'Tradução automática (Google).', free:true, unlimited:false, notes:'Existe camada gratuita limitada; para uso intenso é paga.'},
+  {category:'Texto / Voz', name:'LibreTranslate', desc:'Tradução open-source (pode self-host).', free:true, unlimited:true, notes:'Serviço público tem limites; se self-hosted, pode ser ilimitado.'},
+  {category:'Texto / Voz', name:'VoiceRSS', desc:'Text-to-Speech simples.', free:true, unlimited:false, notes:'Plano gratuito com limites.'},
+  {category:'Texto / Voz', name:'ElevenLabs', desc:'Voz TTS realista.', free:true, unlimited:false, notes:'Free tier com limites.'},
+  {category:'Texto / Voz', name:'Wit.ai (Meta)', desc:'Reconhecimento de voz e NLU.', free:true, unlimited:true, notes:'Gratuito e mantido por Meta; sem cobrança para uso normal.'},
+
+  // Dados/Notícias
+  {category:'Dados / Notícias', name:'NewsAPI', desc:'Agregador de notícias.', free:true, unlimited:false, notes:'Plano grátis com limites de requisições.'},
+  {category:'Dados / Notícias', name:'OpenWeatherMap', desc:'Dados meteorológicos e previsões.', free:true, unlimited:false, notes:'Plano gratuito limitado; planos pagos disponíveis.'},
+  {category:'Dados / Notícias', name:'CoinGecko', desc:'Dados de preços e mercados de criptomoedas.', free:true, unlimited:false, notes:'Plano gratuito com limites comerciais.'},
+  {category:'Dados / Notícias', name:'COVID19 APIs (públicas)', desc:'Dados históricos e atuais de COVID-19.', free:true, unlimited:false, notes:'Muitos endpoints públicos; geralmente gratuitos.'},
+  {category:'Dados / Notícias', name:'Public APIs (list)', desc:'Catálogo de APIs públicas.', free:true, unlimited:true, notes:'Repositório/lista — acesso gratuito.'},
+
+  // Mapas
+  {category:'Mapas / Geolocalização', name:'Google Maps (Free tier)', desc:'Mapas, rotas, geocoding.', free:true, unlimited:false, notes:'Camada gratuita com cota; uso intenso é cobrado.'},
+  {category:'Mapas / Geolocalização', name:'Mapbox', desc:'Mapas customizáveis.', free:true, unlimited:false, notes:'Plano gratuito com limites.'},
+  {category:'Mapas / Geolocalização', name:'OpenStreetMap (OSM)', desc:'Mapas abertos e dados geográficos.', free:true, unlimited:false, notes:'Dados abertos; uso da API pública tem restrições — self-hosting é opção.'},
+  {category:'Mapas / Geolocalização', name:'IP-API', desc:'Geolocalização por IP.', free:true, unlimited:false, notes:'Plano gratuito com limites e uso comercial pago.'},
+
+  // Redes sociais
+  {category:'Redes Sociais', name:'Telegram Bot API', desc:'Criação de bots no Telegram.', free:true, unlimited:true, notes:'Gratuito e sem cobrança por uso normal.'},
+  {category:'Redes Sociais', name:'WhatsApp Cloud API', desc:'Envio e recebimento no WhatsApp (Meta).', free:true, unlimited:false, notes:'Conta e limites; custos podem existir para mensagens em massa.'},
+  {category:'Redes Sociais', name:'Discord API', desc:'Bots e integrações para servidores Discord.', free:true, unlimited:true, notes:'Gratuito para desenvolvedores; rate limits aplicáveis.'},
+  {category:'Redes Sociais', name:'X / Twitter API (Basic)', desc:'Acesso a tweets e publicação.', free:true, unlimited:false, notes:'Políticas e limites variáveis — confirmar na documentação.'},
+  {category:'Redes Sociais', name:'Instagram Graph API', desc:'Dados de contas profissionais e posts.', free:true, unlimited:false, notes:'Requer conta comercial e limites de uso.'},
+
+  // Banco de dados
+  {category:'Banco de Dados / Storage', name:'Firebase', desc:'Realtime DB, Firestore, Auth e Storage.', free:true, unlimited:false, notes:'Camada gratuita com limites; uso maior é pago.'},
+  {category:'Banco de Dados / Storage', name:'Supabase', desc:'Postgres hospedado com API REST/Realtime.', free:true, unlimited:false, notes:'Plano gratuito para desenvolvimento; limites existem.'},
+  {category:'Banco de Dados / Storage', name:'Airtable', desc:'Base de dados estilo planilha com API.', free:true, unlimited:false, notes:'Plano gratuito com limites de registros e chamadas.'},
+  {category:'Banco de Dados / Storage', name:'Google Sheets API', desc:'Ler/escrever planilhas via API.', free:true, unlimited:false, notes:'Uso moderado gratuito; quotas do Google aplicam-se.'},
+
+  // Auth
+  {category:'Autenticação', name:'Auth0', desc:'Autenticação e login social.', free:true, unlimited:false, notes:'Plano gratuito limitado a um número de usuários/ações.'},
+  {category:'Autenticação', name:'Firebase Auth', desc:'Login por e-mail, telefone e providers.', free:true, unlimited:false, notes:'Gratuito para muitas ações; algumas features pagas.'},
+  {category:'Autenticação', name:'Clerk.dev', desc:'Gestão de usuários e autenticação.', free:true, unlimited:false, notes:'Free tier com limites.'},
+
+  // Pagamentos
+  {category:'Pagamentos / Comércio', name:'Mercado Pago', desc:'Pagamentos (PIX, cartões) no Brasil.', free:true, unlimited:false, notes:'Taxas por transação; API disponível gratuitamente.'},
+  {category:'Pagamentos / Comércio', name:'Stripe', desc:'Pagamentos e assinaturas.', free:true, unlimited:false, notes:'API sem custo, mas taxas por transação aplicam-se.'},
+  {category:'Pagamentos / Comércio', name:'AwesomeAPI (BR)', desc:'Cotações, CEP, IBGE e utilitários brasileiros.', free:true, unlimited:false, notes:'Serviços gratuitos com limitações.'},
+  {category:'Pagamentos / Comércio', name:'ReceitaWS', desc:'Consulta de CNPJ pública.', free:true, unlimited:false, notes:'API gratuita para consultas, sujeita a cota.'},
+
+  // Utilitários
+  {category:'Utilitários', name:'QRServer', desc:'Gera QR Codes via API.', free:true, unlimited:false, notes:'Gratuito para usos básicos.'},
+  {category:'Utilitários', name:'TinyURL', desc:'Encurtador de links.', free:true, unlimited:false, notes:'Plano gratuito com limites.'},
+  {category:'Utilitários', name:'JSONPlaceholder', desc:'API fake para testes.', free:true, unlimited:true, notes:'Projetada para testes — uso livre.'},
+  {category:'Utilitários', name:'IPify', desc:'Retorna o IP público do cliente.', free:true, unlimited:false, notes:'Uso gratuito com limites de requisições.'},
+  {category:'Utilitários', name:'RandomUser', desc:'Gera usuários falsos (dados de teste).', free:true, unlimited:false, notes:'Plano gratuito com limites.'},
+];
+
+// populate category filter
+const categories = [...new Set(apis.map(a=>a.category))].sort();
+const sel = document.getElementById('filterCategory');
+categories.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;sel.appendChild(o)})
+
+function render(){
+  const q = document.getElementById('search').value.trim().toLowerCase();
+  const cat = document.getElementById('filterCategory').value;
+  const list = apis.filter(a=>{
+    if(cat && a.category!==cat) return false;
+    if(!q) return true;
+    return (a.name+a.desc+a.notes+a.category).toLowerCase().includes(q);
+  });
+  document.getElementById('count').textContent = list.length;
+
+  let html = '<table><thead><tr><th>API</th><th>Descrição</th><th>Gratuito?</th><th>Ilimitado?</th></tr></thead><tbody>';
+  list.forEach(a=>{
+    html += `<tr><td><div class="api-name">${a.name}</div><div class="small">${a.category}</div></td><td>${a.desc}<div class="small">${a.notes}</div></td><td>${a.free?'<span class="tag">Sim</span>':'<span class="tag" style="background:rgba(255,40,40,0.06);color:#ff6b6b">Não</span>'}</td><td>${a.unlimited?'<span class="tag">Sim</span>':'<span class="tag">Não</span>'}</td></tr>`
+  });
+  html += '</tbody></table>';
+  document.getElementById('content').innerHTML = html;
+}
+
+render();
+
+// Export as ZIP (gera arquivo HTML e oferece para download)
+function exportZip(){
+  const filename = 'catalogo-apis.html';
+  const blob = new Blob([document.documentElement.outerHTML], {type:'text/html'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href=url; a.download=filename; a.click(); URL.revokeObjectURL(url);
+}
+
+// Add keyboard shortcut: ctrl+e para exportar
+window.addEventListener('keydown', (e)=>{ if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==='e'){ e.preventDefault(); exportZip() } });
+
+</script></body>
+</html>
